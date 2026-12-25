@@ -292,17 +292,18 @@
                     <!-- 加密面板 -->
                     <div class="cipher-panel active" id="cipher-encrypt-panel">
                         <div class="cipher-card">
-                            <div class="cipher-card-header"><span>输入明文</span></div>
-                            <textarea id="cipher-encrypt-input" class="cipher-textarea"
-                                placeholder="输入要加密的内容（支持中文、英文、emoji、特殊符号）…" rows="3"></textarea>
+                            <div class="cipher-input-box" id="cipher-encrypt-input" contenteditable="true"
+                                spellcheck="false" data-placeholder="输入要加密的内容，或直接粘贴图片…"></div>
                         </div>
+
                         <button class="cipher-btn-primary" id="cipher-encrypt-btn" disabled>
                             <i class="fas fa-lock"></i> 加密生成密文
                         </button>
 
                         <div class="cipher-card" id="cipher-encrypt-result-area" style="display:none;">
                             <div class="cipher-card-header">
-                                <span>密文结果</span><span class="cipher-badge-tag">古文伪装</span>
+                                <span>密文结果</span>
+                                <span class="cipher-badge-tag" id="cipher-mode-badge">古文伪装</span>
                             </div>
                             <div class="cipher-destroy-inline" id="cipher-encrypt-destroy-bar" style="display:none;">
                                 <div class="cipher-destroy-line">
@@ -325,15 +326,21 @@
                             <div class="cipher-card-header"><span>输入密文</span></div>
                             <textarea id="cipher-decrypt-input" class="cipher-textarea cipher-mono"
                                 placeholder="在此粘贴密文（自动过滤标点、空格等无关字符）…" rows="3"></textarea>
-                            <div class="cipher-card-actions"><button class="cipher-btn-paste" id="cipher-paste-btn"><i
-                                        class="fas fa-paste"></i> 从剪贴板粘贴</button></div>
+                            <div class="cipher-card-actions">
+                                <button class="cipher-btn-paste" id="cipher-paste-btn"><i
+                                        class="fas fa-paste"></i> 从剪贴板粘贴</button>
+                            </div>
                         </div>
+
                         <button class="cipher-btn-primary" id="cipher-decrypt-btn" disabled>
                             <i class="fas fa-unlock"></i> 解密密文
                         </button>
 
                         <div class="cipher-card" id="cipher-decrypt-result-area" style="display:none;">
-                            <div class="cipher-card-header"><span>解密结果</span></div>
+                            <div class="cipher-card-header">
+                                <span>解密结果</span>
+                                <span class="cipher-badge-tag" id="cipher-decrypt-badge">—</span>
+                            </div>
                             <div class="cipher-destroy-inline" id="cipher-decrypt-destroy-bar" style="display:none;">
                                 <div class="cipher-destroy-line">
                                     <div class="cipher-destroy-fill" id="cipher-decrypt-destroy-fill"></div>
@@ -342,8 +349,9 @@
                                     密文与明文将在 <strong id="cipher-decrypt-destroy-count">60</strong> 秒后自动清除
                                 </div>
                             </div>
-                            <div class="cipher-output-box decrypted" id="cipher-decrypt-output"
-                                style="white-space: pre-wrap; word-break: break-word;"></div>
+                            <div class="cipher-output-box decrypted">
+                                <div class="cipher-output-text" id="cipher-decrypt-output"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -630,6 +638,8 @@
     <!-- ========== JS 模块（按依赖顺序加载） ========== -->
     <script src="./js/config.js"></script>
     <script src="./js/cipher.js"></script>
+    <script src="./js/rich-core.js"></script>
+    <script src="./js/cipher-panel.js"></script>
     <script src="./js/attribution.js"></script>
     <script src="./js/youtube.js"></script>
     <script src="./js/app.js"></script>

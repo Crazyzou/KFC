@@ -187,6 +187,14 @@ const Modules = {
         });
     },
     initCipherModule() {
+        // 新版密语面板（富文本 + 图片 + 本地加密）在 js/cipher-panel.js
+        if (window.CipherPanel && typeof window.CipherPanel.init === 'function') {
+            window.CipherPanel.init();
+            return;
+        }
+        this.initCipherModuleLegacy();
+    },
+    initCipherModuleLegacy() {
         const tabBtns = document.querySelectorAll('[data-cipher-tab]');
         const panels = {
             encrypt: document.getElementById('cipher-encrypt-panel'),

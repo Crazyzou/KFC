@@ -4467,3 +4467,325 @@ header .settings-btn {
         font-size: 13px;
     }
 }
+
+/* ====================== 密语编码器 · 富文本版 ====================== */
+.cipher-editor-card {
+    padding-bottom: 14px;
+}
+
+.cipher-editor-stats {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cipher-rich-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.cipher-rich-toolbar button {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 7px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+}
+
+.cipher-rich-toolbar button:hover {
+    background: #eef2ff;
+    color: var(--primary-color);
+}
+
+.cipher-rich-toolbar button.wide {
+    padding: 0 9px;
+    font-size: 0.76rem;
+}
+
+.cipher-toolbar-sep {
+    width: 1px;
+    height: 16px;
+    background: #e2e8f0;
+    margin: 0 3px;
+}
+
+.cipher-rich-editor {
+    min-height: 150px;
+    max-height: 340px;
+    overflow: auto;
+    padding: 12px 15px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    word-break: break-word;
+}
+
+.cipher-rich-editor:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.cipher-rich-editor:empty::before {
+    content: attr(data-placeholder);
+    color: #a3adbd;
+    pointer-events: none;
+}
+
+.cipher-rich-editor.dragover {
+    border-color: var(--primary-color);
+    background: #f5f7ff;
+}
+
+.cipher-rich-editor img {
+    max-width: 100%;
+    max-height: 280px;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 6px 0;
+    cursor: zoom-in;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.cipher-rich-editor h2 {
+    font-size: 1.15rem;
+    margin: 10px 0 6px;
+}
+
+.cipher-rich-editor blockquote {
+    margin: 8px 0;
+    padding: 4px 12px;
+    border-left: 3px solid var(--primary-color);
+    background: #f7f9ff;
+    color: #475569;
+}
+
+.cipher-rich-editor ul,
+.cipher-rich-editor ol {
+    padding-left: 22px;
+    margin: 6px 0;
+}
+
+.cipher-rich-editor p {
+    margin: 6px 0;
+}
+
+.cipher-key-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cipher-key-field {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 10px;
+    height: 44px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cipher-key-field:focus-within {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.cipher-key-field > i {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.cipher-key-field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.88rem;
+    color: #1e293b;
+    letter-spacing: 0.3px;
+}
+
+.cipher-key-field input::placeholder {
+    color: #a3adbd;
+    letter-spacing: 0;
+}
+
+.cipher-key-field button {
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.72rem;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.cipher-key-field button:hover {
+    background: #eef2ff;
+    color: var(--primary-color);
+}
+
+.cipher-key-hint {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+.cipher-result-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    flex-wrap: wrap;
+}
+
+.cipher-download-btn {
+    margin-left: auto;
+    border: 1px solid #dbe3ff;
+    background: #eef2ff;
+    color: var(--primary-color);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cipher-download-btn:hover {
+    background: #e3e9ff;
+}
+
+.cipher-output-text.is-rich {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.cipher-output-text.is-rich img {
+    max-width: 100%;
+    max-height: 320px;
+    width: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 8px 0;
+}
+
+.cipher-output-text.is-rich h2 {
+    font-size: 1.1rem;
+    margin: 10px 0 6px;
+}
+
+.cipher-output-text.is-rich blockquote {
+    margin: 8px 0;
+    padding: 4px 12px;
+    border-left: 3px solid var(--primary-color);
+    background: #f7f9ff;
+}
+
+.cipher-output-text.is-rich ul,
+.cipher-output-text.is-rich ol {
+    padding-left: 22px;
+}
+
+.cipher-error-text {
+    color: #e11d48;
+}
+
+/* 简洁版输入框：外观和原来的 textarea 一致，只是能贴图 */
+.cipher-input-box {
+    width: 100%;
+    min-height: 96px;
+    max-height: 360px;
+    overflow: auto;
+    padding: 12px 15px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #1e293b;
+    outline: none;
+    word-break: break-word;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cipher-input-box:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.cipher-input-box:empty::before {
+    content: attr(data-placeholder);
+    color: #a3adbd;
+    pointer-events: none;
+}
+
+.cipher-input-box.dragover {
+    border-color: var(--primary-color);
+    background: #f5f7ff;
+}
+
+.cipher-input-box img {
+    max-width: 100%;
+    max-height: 220px;
+    width: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 6px 0;
+}
+
+.cipher-output-text.is-rich img.blob-pending {
+    min-width: 180px;
+    min-height: 100px;
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    box-shadow: none;
+}
+
+.cipher-img-failed {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+    padding: 10px 14px;
+    border: 1px dashed #e2b8c8;
+    border-radius: 8px;
+    background: #fff5f8;
+    color: #b3125e;
+    font-size: 0.78rem;
+}
